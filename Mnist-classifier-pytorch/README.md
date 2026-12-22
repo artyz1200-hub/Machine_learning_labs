@@ -6,7 +6,7 @@
 
 Yes. It names **97.52%** of the 10,000 test digits correctly. That leaves 248 mistakes.
 
-![Eight test digits with the model answer above each one. All eight answers are correct](ph/image_1.png)
+<img src="ph/image_1.png" alt="Eight test digits with the model answer above each one. All eight answers are correct" width="640">
 
 These are the first eight test images. The notebook did not save any of the mistakes.
 
@@ -14,7 +14,7 @@ These are the first eight test images. The notebook did not save any of the mist
 
 MNIST: grayscale pictures of handwritten digits, 28 × 28 pixels each. The model trains on the training split and is measured on the full test split.
 
-![Eight digits from the training data with their labels](ph/image.png)
+<img src="ph/image.png" alt="Eight digits from the training data with their labels" width="420">
 
 ## Method
 

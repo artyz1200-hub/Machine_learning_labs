@@ -11,7 +11,9 @@ The prompted model did. Both models read the same 1,000 IMDB test reviews.
 | Qwen2.5-1.5B-Instruct | Zero-shot prompt, no training | **87.9%** | 121 |
 | RoBERTa-base | Frozen, only the head trained on 5,000 reviews | **80.4%** | 196 |
 
-![Bar chart of accuracy and F1 for both models, and the confusion matrix of RoBERTa: 438, 77, 119, 366](image.png)
+<img src="image.png" alt="Bar chart of accuracy and F1 for both models, and the confusion matrix of RoBERTa: 438, 77, 119, 366" width="720">
+
+The bars start at 0.70, not at 0, so the gap looks larger than it is. It is 7.5 percentage points.
 
 **This is not an equal test:**
 
@@ -29,7 +31,7 @@ So the result compares these two setups. It does not show that one kind of model
 
 Both models miss positive reviews more often than negative ones. For Qwen the difference is large.
 
-![Confusion matrix of Qwen: 496, 19, 102, 383](image-1.png)
+<img src="image-1.png" alt="Confusion matrix of Qwen: 496, 19, 102, 383" width="300">
 
 ## Data
 

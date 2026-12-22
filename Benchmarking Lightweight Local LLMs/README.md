@@ -6,7 +6,7 @@
 
 No, not in this small probe. T5-small was about 15 times faster than TinyLlama. But in a trap question, only the slow TinyLlama refused to guess.
 
-![Average seconds per answer: T5-small 0.17, Qwen2.5-0.5B 1.44, TinyLlama-1.1B 2.60](1.png)
+<img src="1.png" alt="Average seconds per answer: T5-small 0.17, Qwen2.5-0.5B 1.44, TinyLlama-1.1B 2.60" width="460">
 
 The trap: a text gives the number of Tesla cars sold in total and says that the US number is not known. The question asks for the US number. The prompt says to admit it when the answer is missing.
 

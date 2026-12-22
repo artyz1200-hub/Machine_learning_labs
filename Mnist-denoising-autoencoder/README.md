@@ -8,7 +8,7 @@ Yes, for most of the saved examples. The training error fell from 0.064 to **0.0
 
 ![Three rows of eight test digits: original, noisy input and model output. Most outputs are clear, the last 9 is blurred](ph/den_res.png)
 
-Top row: original. Middle row: noisy input. Bottom row: model output. These eight digits are from the test split. The last one, a 9, comes back blurred.
+Top row: original. Middle row: noisy input. Bottom row: model output. These eight digits are from the test split. The last one, a 9, comes back blurred. The plot stretches the brightness of each picture to the full range, so faint outputs look stronger here.
 
 There is no number for test quality. The error was measured on training data only.
 
@@ -16,7 +16,7 @@ There is no number for test quality. The error was measured on training data onl
 
 MNIST: 60,000 training and 10,000 test pictures, 28 × 28 pixels each. The code adds Gaussian noise with factor 0.5 and clips the result to the range from 0 to 1.
 
-![Six training digits, clean and with added noise](ph/1.png)
+<img src="ph/1.png" alt="Six training digits, clean and with added noise" width="560">
 
 ## Method
 
@@ -27,7 +27,7 @@ A denoising autoencoder gets a damaged picture and learns to return the clean on
 - The small middle part cannot hold all the noise, so the model has to keep the shape.
 - Training: MSE loss, Adam with learning rate 0.001, batch size 128, new noise for every batch.
 
-![Training loss for 8 epochs. It falls fast at first and then slowly](ph/train_loss.png)
+<img src="ph/train_loss.png" alt="Training loss for 8 epochs. It falls fast at first and then slowly" width="360">
 
 ## Run
 

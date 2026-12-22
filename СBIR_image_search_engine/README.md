@@ -6,7 +6,7 @@
 
 Yes. On average, **99.41%** of the five nearest photos have the same class as the query. That is 235 wrong neighbours out of 40,000.
 
-![Confusion matrix for 10 classes. Almost everything is on the diagonal. The largest mix-up is cars that find trucks, 2%](2.png)
+<img src="2.png" alt="Confusion matrix for 10 classes. Almost everything is on the diagonal. The largest mix-up is cars that find trucks, 2%" width="560">
 
 Each row is the class of the query. Each column is the class of the photo that was found. Cars find trucks in 2% of cases, trucks find cars in 1%, and cats find dogs in 1%.
 
