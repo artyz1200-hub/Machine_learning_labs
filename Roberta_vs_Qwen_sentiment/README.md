@@ -1,133 +1,63 @@
+# RoBERTa vs Qwen: sentiment
 
-# Transformer Architecture Showdown: Encoder Fine-Tuning vs. Decoder Zero-Shot Prompting
+**Which reads reviews better: a small trained head, or a language model that only gets a prompt?**
 
-This repository hosts a practical comparative analysis evaluating two fundamentally different Transformer paradigms on a binary sentiment classification task using the **IMDB Movie Reviews dataset**. 
+## Result
 
-The goal of this project is to move beyond abstract theory and benchmark how an **Encoder-only model (RoBERTa-base)** running a specialized classification head compares against a modern **Decoder-only Language Model (Qwen 2.5 - 1.5B)** working entirely in a zero-shot parameter-frozen context.
+The prompted model did. Both models read the same 1,000 IMDB test reviews.
 
----
+| Model | Setup | Accuracy | Mistakes |
+| --- | --- | --- | --- |
+| Qwen2.5-1.5B-Instruct | Zero-shot prompt, no training | **87.9%** | 121 |
+| RoBERTa-base | Frozen, only the head trained on 5,000 reviews | **80.4%** | 196 |
 
-## 📊 Technical Overview & Setup
+![Bar chart of accuracy and F1 for both models, and the confusion matrix of RoBERTa: 438, 77, 119, 366](image.png)
 
-* **Hardware Environment:** NVIDIA Tesla T4 GPU (16GB VRAM) via PyTorch CUDA execution.
-* **Dataset Profile:** A balanced sampling of the standard Stanford IMDB text benchmark.
-    * **Training Samples:** 5,000 text sequences
-    * **Test Samples:** 1,000 text sequences (held constant across both evaluation pipelines)
-    * **Class Distribution:** Highly balanced (`Negative: 2,477` rows, `Positive: 2,523` rows)
+**This is not an equal test:**
 
----
+- RoBERTa was not fully fine-tuned. Only a new head was trained, for one epoch. Its test loss was 0.668, and random guessing gives 0.693.
+- Qwen read only the first 512 characters of each review. RoBERTa read up to 512 tokens, which is much more text.
 
-## Phase 1: The Encoder Pipeline (RoBERTa-base Fine-Tuning)
+So the result compares these two setups. It does not show that one kind of model is better.
 
-**RoBERTa (Robustly Optimized BERT Approach)** is designed for deep bidirectional context processing, making it natively exceptional for classification and structural feature extraction. 
+## Where they go wrong
 
-### Implementation Strategy
-For maximum computational efficiency and clean embedding extraction, the pre-trained `roberta-base` backbone weights were frozen (`requires_grad = False`). A randomly initialized dense linear classification head (`num_labels=2`) was appended to the sequence outputs, trained over a single epoch with dynamic padding.
+| | Negative called positive | Positive called negative |
+| --- | --- | --- |
+| RoBERTa | 77 of 515 | 119 of 485 |
+| Qwen | 19 of 515 | 102 of 485 |
 
-### Training Progress Logs
-```python
-Initiating RoBERTa fine-tuning...
-# Quantitative Evaluation
-# After convergence, the linear head achieved a baseline accuracy of 80.40%.
+Both models miss positive reviews more often than negative ones. For Qwen the difference is large.
 
+![Confusion matrix of Qwen: 496, 19, 102, 383](image-1.png)
+
+## Data
+
+IMDB movie reviews (`stanfordnlp/imdb`): 5,000 for training and 1,000 for the test, picked with seed 17. The training part has 2,477 negative and 2,523 positive reviews.
+
+## Method
+
+- **RoBERTa:** 124.6 million parameters. All of them are frozen except the classification head.
+- **Qwen:** 1.54 billion parameters in float16. The prompt asks for exactly one word, "positive" or "negative". The answer is greedy, with up to 3 new tokens.
+- Qwen followed the format in 999 of 1,000 answers. It said "neutral" once, and the code counted that as negative.
+- Qwen needed 40.1 seconds for 1,000 reviews on a GPU, with batches of 8.
+
+## Run
+
+```bash
+git clone https://github.com/artyz1200-hub/Machine_learning_labs.git
+cd Machine_learning_labs/Roberta_vs_Qwen_sentiment
+pip install -r requirements.txt notebook
+jupyter notebook llm-sentiment-benchmarking.ipynb
 ```
 
-```text
-RoBERTa Classification Report:
-              precision    recall  f1-score   support
+The saved run used a GPU in Google Colab. The paths were checked, but the commands were not run again for this README.
 
-    Negative       0.79      0.85      0.82       515
-    Positive       0.83      0.75      0.79       485
+## Limits
 
-    accuracy                           0.80      1000
-   macro avg       0.81      0.80      0.80      1000
-weighted avg       0.81      0.80      0.80      1000
+- The two setups are not equal, as described above.
+- It is one run on 1,000 reviews.
+- Answers for single reviews were not saved, so there are no examples where the models disagree.
+- The current notebook has no saved outputs. The numbers come from the version in commit `ea5084b`.
 
-```
-
-> 💡 **Analysis Note:** RoBERTa exhibited a strong capability to isolate negative reviews (Recall: 0.85), though its precision for positive predictions was slightly sharper (0.83). Because the core backbone weights remained frozen, the model relied heavily on its native pre-trained representations, explaining why accuracy plateaued at ~80.4%.
-
----
-
-##  Phase 2: The Decoder Pipeline (Qwen 2.5 Zero-Shot Prompting)
-
-Switching paradigms completely, we deployed **Qwen/Qwen2.5-1.5B-Instruct**—a 1.5 Billion parameter autoregressive decoder model. This pipeline skips weight updates entirely, optimizing inference latency via strict prompt construction and batched sequence generation.
-
-### Implementation Specifics
-
-* **Padding Configuration:** Left-padding explicitly initialized (`padding_side = "left"`). This prevents positional token drift during batched generation, ensuring newly sampled answer tokens immediately follow the chat template structure.
-* **Prompt Constraint:** * *System:* `"You are an expert NLP sentiment analyzer."`
-* *User:* `"Analyze the sentiment of this review. Respond with exactly one word: either 'positive' or 'negative'."`
-
-
-* **Generation Parameters:** `max_new_tokens=3`, `do_sample=False` (Greedy decoding for determinism).
-
-### Live Peek Into Post-Processing Logic
-
-To evaluate compliance with the structured prompt, raw generated strings were tracked before mapping into numerical labels:
-
-```text
-Qwen 2.5 parameters: 1,543,714,304
-🚀 Running zero-shot inference on 1000 samples...
-
-🔍 [Live Peek - Sample 1]
-   Input text (truncated): 'I wish I had read the comments on IMDb before I saw this movie. The first 1 hour...'
-   RAW Output from Qwen:   'negative'
-   Parsed Final Label:     Negative (0)
-
-🔍 [Live Peek - Sample 2]
-   Input text (truncated): 'I loved this movie! So worth the long running time. I need help with the ending ...'
-   RAW Output from Qwen:   'positive'
-   Parsed Final Label:     Positive (1)
-
-🔍 [Live Peek - Sample 3]
-   Input text (truncated): 'I actually went to see this movie with low expectations since it was the only on...'
-   RAW Output from Qwen:   'positive'
-   Parsed Final Label:     Positive (1)
-
-📊 Processed 1000/1000
-✅ Inference complete in 40.1 seconds.
-🎯 Qwen 2.5 Zero-Shot Accuracy: 0.8790
-
-```
-
-![alt text](image-2.png)
-
-### Prompt Compliance & Instruction Following Analysis
-
-One of the primary challenges with decoder deployment is guaranteeing constraint satisfaction. Qwen 2.5 demonstrated exceptional instruction-following adherence, sticking strictly to the requested binary semantic terms **99.9%** of the time.
-
-| Raw Generated Text | Frequency |
-| --- | --- |
-| `negative` | 597 |
-| `positive` | 402 |
-| `neutral` | 1 |
-
-> 📌 **Observation:** Only 1 out of 1,000 reviews resulted in an out-of-bounds response (`"neutral"`), which was safely caught by the production post-processing fallback logic and cataloged under the default negative label.
-
----
-
-## 📈 Visual Benchmarking & Comparative Metrics
-
-When evaluating the models side-by-side on identical text samples, the Decoder (Qwen 2.5) significantly out-performed the frozen-backbone Encoder setup, registering an overall accuracy gap of **+7.50%** (87.90% vs 80.40%).
-
-### Error Matrix Breakdown
-
-* **RoBERTa Head:** Struggled with high False Positives (119 cases where Positive was predicted for a Negative true text). This indicates that the untrained classification head required deeper learning rate adjustments or unfreezing of lower layers to separate weak structural signals.
-
-![alt text](image.png)
-
-* **Qwen 2.5 LLM:** Exhibited incredibly clean separations. It only misclassified 19 true negative reviews as positive, highlighting its pre-trained grasp over natural linguistics, sarcasm, and movie review semantics.
-
-
-
-
-![alt text](image-1.png)
----
-
-## 🏁 Architectural Trade-offs & Engineering Conclusions
-
-### Key Takeaways
-
-* **Encoder-only (RoBERTa):** Perfect for high-throughput, low-latency target deployments where dataset sizes are massive enough to justify unfreezing weights and tuning full downstream representations. It remains highly performant with low computational footprints.
-* **Decoder-only LLMs (Qwen 2.5):** Highly flexible out-of-the-box. When training examples are restricted or zero-shot rapid prototyping is needed, large pre-trained instruction-tuned LLMs can bypass the training step completely and comfortably dominate performance boundaries out of the gate.
+[All projects](../README.md)

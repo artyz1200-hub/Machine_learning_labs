@@ -1,73 +1,49 @@
-# MNIST Denoising Autoencoder (PyTorch)
+# MNIST denoising autoencoder
 
-A clean portfolio project that learns to remove random noise from MNIST digits using a fully connected denoising autoencoder.
+**Can a network remove noise from a digit?**
 
-## What Is a Denoising Autoencoder?
+## Result
 
-A denoising autoencoder is a neural network trained to reconstruct clean inputs from corrupted versions.
+Yes, for most of the saved examples. The training error fell from 0.064 to **0.021** (MSE) in 8 epochs.
 
-- **Input**: noisy image
-- **Target**: original clean image
-- **Goal**: learn compact features that preserve important structure while ignoring noise
+![Three rows of eight test digits: original, noisy input and model output. Most outputs are clear, the last 9 is blurred](ph/den_res.png)
 
-In this project, the model sees noisy MNIST digits and predicts the clean digit image.
+Top row: original. Middle row: noisy input. Bottom row: model output. These eight digits are from the test split. The last one, a 9, comes back blurred.
 
-## Why This Matters in ML
+There is no number for test quality. The error was measured on training data only.
 
-Unsupervised reconstruction tasks are an essential concept because they help us:
+## Data
 
-- learn meaningful latent representations without class labels
-- build intuition about feature compression and reconstruction
-- improve robustness to imperfect or noisy real-world data
+MNIST: 60,000 training and 10,000 test pictures, 28 × 28 pixels each. The code adds Gaussian noise with factor 0.5 and clips the result to the range from 0 to 1.
 
-This is a strong bridge between basic supervised learning and more advanced representation learning.
+![Six training digits, clean and with added noise](ph/1.png)
 
-## Project Structure
+## Method
 
-```text
-Mnist-denoising-autoencoder/
-├─ mnist_denoising_autoencoder.ipynb
-├─ requirements.txt
-└─ README.md
-```
+A denoising autoencoder gets a damaged picture and learns to return the clean one. It needs no digit labels.
 
-## Setup
+- The encoder squeezes 784 pixels to 256, then 128, then 64 numbers.
+- The decoder goes back the same way to 784 pixels.
+- The small middle part cannot hold all the noise, so the model has to keep the shape.
+- Training: MSE loss, Adam with learning rate 0.001, batch size 128, new noise for every batch.
+
+![Training loss for 8 epochs. It falls fast at first and then slowly](ph/train_loss.png)
+
+## Run
 
 ```bash
+git clone https://github.com/artyz1200-hub/Machine_learning_labs.git
+cd Machine_learning_labs/Mnist-denoising-autoencoder
 pip install -r requirements.txt
-jupyter notebook
+jupyter notebook mnist_denoising_autoencoder.ipynb
 ```
 
-Open `mnist_denoising_autoencoder.ipynb` and run the cells top to bottom.
+The notebook downloads MNIST and uses CUDA, Apple MPS or the CPU. The paths were checked, but the commands were not run again for this README.
 
-## Notebook Flow
+## Limits
 
-1. Imports and device setup (CUDA/MPS/CPU)
-2. MNIST loading
-3. Random noise function
-4. Noisy vs clean visualization
-5. Autoencoder definition
-6. Training with MSE loss and Adam
-7. Final reconstruction grid (Original / Noisy / Reconstructed)
+- The test error was not measured.
+- Only one kind of noise at one level was tried.
+- It is one run, with seed 17.
 
-## Results and Photos
-
-These are the main visuals from the project. They show the noisy input before training, how the loss changes over time, and the final reconstruction quality.
-
-### 1. MNIST Before Training
-
-![MNIST Before Training](ph/1.png)
-
-### 2. Training Loss
-
-![Training Loss](ph/train_loss.png)
-
-### 3. Final Denoising Result
-
-![Final Denoising Result](ph/den_res.png)
-
-## Notes
-
-- Default image size: `28 x 28`
-- Input is flattened to `784` features for the fully connected encoder/decoder
-- Loss function: Mean Squared Error (`MSELoss`)
+[All projects](../README.md)

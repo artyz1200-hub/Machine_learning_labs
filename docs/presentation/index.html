@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>784 pixels: six machine learning projects</title>
+<meta name="description" content="One 28 × 28 image tells the story of six small machine learning projects.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="grid" aria-hidden="true"></canvas>
+<main id="deck">
+
+<section id="s1" aria-label="784 pixels" data-sec="25">
+  <div class="top">
+    <p class="lone" data-step="0">One pixel.</p>
+    <h1 data-step="1">784 pixels</h1>
+    <p data-step="1">One small image. Six machine learning projects. The machine learns to see, clean, search, read and answer.</p>
+  </div>
+  <p class="cap" data-step="1">A real digit from the MNIST test set, 28 × 28 pixels. The same 784 squares stay on screen until the end.</p>
+  <p class="note">This is one pixel. A small MNIST image has 784 of them. I will use the same 784 squares to show all six projects. This is the order of the story, not the order in which the projects were made.</p>
+</section>
+
+<section id="s2" aria-label="See: numbers become a digit" data-sec="40" data-project="mnist">
+  <div class="top">
+    <p class="kick"></p>
+    <h2 data-step="0">What is this digit?</h2>
+    <h2 data-step="1">The model says <span data-n="mnist.first_answer"></span></h2>
+    <h2 data-step="2">It reads <span data-n="mnist.accuracy|%2"></span> of test digits</h2>
+    <p data-step="0">This is what the model gets: one brightness number for each pixel.</p>
+    <p data-step="1">It is right. For us the picture is easy. The model only has the numbers.</p>
+    <p data-step="2">One hidden layer is enough. The dark squares at the end are the share of mistakes.</p>
+  </div>
+  <p class="cap"><span data-step="0">The middle part of the picture. Brightness goes from 0 to 255, before normalization.</span><span data-step="1">First image of the MNIST test set, with the saved answer of the model.</span><span data-step="2"><span data-n="mnist.wrong"></span> mistakes in <span data-n="mnist.test_n"></span> test images. One run, no fixed seed. No mistake was saved, so none is shown.</span></p>
+  <p class="note">Give the audience a few seconds with the numbers. Then zoom out: the same numbers are a seven. The network is very small, with one hidden layer. Its result is measured on the full test set.</p>
+</section>
+
+<section id="s2" aria-label="See: numbers become a digit" data-sec="40" data-project="mnist">
+  <div class="top">
+    <p class="kick"></p>
+    <h2 data-step="0">What is this digit?</h2>
+    <h2 data-step="1">The model says <span data-n="mnist.first_answer"></span></h2>
+    <h2 data-step="2">It reads <span data-n="mnist.accuracy|%2"></span> of test digits</h2>
+    <p data-step="0">This is what the model gets: one brightness number for each pixel.</p>
+    <p data-step="1">It is right. For us the picture is easy. The model only has the numbers.</p>
+    <p data-step="2">One hidden layer is enough. The dark squares at the end are the share of mistakes.</p>
+  </div>
+  <p class="cap"><span data-step="0">The middle part of the picture. Brightness goes from 0 to 255, before normalization.</span><span data-step="1">First image of the MNIST test set, with the saved answer of the model.</span><span data-step="2"><span data-n="mnist.wrong"></span> mistakes in <span data-n="mnist.test_n"></span> test images. One run, no fixed seed. No mistake was saved, so none is shown.</span></p>
+  <p class="note">Give the audience a few seconds with the numbers. Then zoom out: the same numbers are a seven. The network is very small, with one hidden layer. Its result is measured on the full test set.</p>
+</section>
+
+<section id="s2" aria-label="See: numbers become a digit" data-sec="40" data-project="mnist">
+  <div class="top">
+    <p class="kick"></p>
+    <h2 data-step="0">What is this digit?</h2>
+    <h2 data-step="1">The model says <span data-n="mnist.first_answer"></span></h2>
+    <h2 data-step="2">It reads <span data-n="mnist.accuracy|%2"></span> of test digits</h2>
+    <p data-step="0">This is what the model gets: one brightness number for each pixel.</p>
+    <p data-step="1">It is right. For us the picture is easy. The model only has the numbers.</p>
+    <p data-step="2">One hidden layer is enough. The dark squares at the end are the share of mistakes.</p>
+  </div>
+  <p class="cap"><span data-step="0">The middle part of the picture. Brightness goes from 0 to 255, before normalization.</span><span data-step="1">First image of the MNIST test set, with the saved answer of the model.</span><span data-step="2"><span data-n="mnist.wrong"></span> mistakes in <span data-n="mnist.test_n"></span> test images. One run, no fixed seed. No mistake was saved, so none is shown.</span></p>
+  <p class="note">Give the audience a few seconds with the numbers. Then zoom out: the same numbers are a seven. The network is very small, with one hidden layer. Its result is measured on the full test set.</p>
+</section>
+
+<section id="s3" aria-label="Clean: noise becomes a digit" data-sec="50" data-project="denoise">
+  <div class="top">
+    <p class="kick"></p>
+    <h2 data-step="0">There is a digit in this noise</h2>
+    <h2 data-step="1">The model pulls it out</h2>
+    <h2 data-step="2">But this 9 lost its shape</h2>
+    <p data-step="0">The model gets only this. It has to return the clean picture.</p>
+    <p data-step="1">Drag the slider. The noise gathers back into the digit.</p>
+    <p data-step="2">The line shows the original. The model output does not fill it.</p>
+    <div class="play" data-step="0 1 2">
+      <label for="mix" class="hide">From the noisy input to the model output</label>
+      <input type="range" id="mix" min="0" max="100" value="0" step="1">
+      <div class="ends"><span>Noisy input<br><i>saved frame</i></span><span>Model output<br><i>saved frame</i></span></div>
+      <div class="pick" id="digits" role="group" aria-label="Choose one of the saved test digits"></div>
+    </div>
+  </div>
+  <p class="cap">Between the ends: a visual transition, not the work of the model. <span data-n="denoise.examples"></span> saved test digits. Training error <span data-n="denoise.train_mse|3"></span> MSE on <span data-n="denoise.train_n"></span> images. Test error: <span data-n="denoise.test_mse"></span>.</p>
+  <p class="note">First let the audience guess the digit. Then drag the slider slowly. Both ends are real saved pictures, and the path between them is only an animation. The last digit shows an honest failure. We have no test error, only pictures.</p>
+</section>
+
+<section id="s4" aria-label="Next: clothes, not started yet" data-sec="15" data-project="fashion">
+  <div class="top">
+    <p class="kick"></p>
+    <h2>Clothes come next. Nothing is measured yet</h2>
+    <p>The same grid, a harder task. There is no code, so the squares stay empty.</p>
+  </div>
+  <p class="cap">Fashion-MNIST also has 28 × 28 pictures. The folder has only a list of packages, so nothing could be checked here.</p>
+  <p class="note">This project is planned but not started. An outline always means that a result is missing or preliminary. I show it empty and do not promise a number.</p>
+</section>
+
+<section id="s4" aria-label="Next: clothes, not started yet" data-sec="15" data-project="fashion">
+  <div class="top">
+    <p class="kick"></p>
+    <h2>Clothes come next. Nothing is measured yet</h2>
+    <p>The same grid, a harder task. There is no code, so the squares stay empty.</p>
+  </div>
+  <p class="cap">Fashion-MNIST also has 28 × 28 pictures. The folder has only a list of packages, so nothing could be checked here.</p>
+  <p class="note">This project is planned but not started. An outline always means that a result is missing or preliminary. I show it empty and do not promise a number.</p>
+</section>
+
+<section id="s4" aria-label="Next: clothes, not started yet" data-sec="15" data-project="fashion">
+  <div class="top">
+    <p class="kick"></p>
+    <h2>Clothes come next. Nothing is measured yet</h2>
+    <p>The same grid, a harder task. There is no code, so the squares stay empty.</p>
+  </div>
+  <p class="cap">Fashion-MNIST also has 28 × 28 pictures. The folder has only a list of packages, so nothing could be checked here.</p>
+  <p class="note">This project is planned but not started. An outline always means that a result is missing or preliminary. I show it empty and do not promise a number.</p>
+</section>
+
+<section id="s5" aria-label="Search: similar photos land close" data-sec="50" data-project="cbir">
+  <div class="top">
+    <p class="kick"></p>
+    <h2 data-step="0">Now every square is a photo</h2>
+    <h2 data-step="1">Similar photos land close</h2>
+    <h2 data-step="2">Wrong <span data-n="cbir.wrong"></span> times in <span data-n="cbir.slots"></span></h2>
+    <p data-step="0">Pick one. The model finds the five nearest photos in the gallery.</p>
+    <p data-step="1"><b data-n="cbir.precision5|%2"></b> of the five nearest photos have the same class as the query.</p>
+    <p data-step="2">Each bright square is one wrong neighbour. One of them: a vintage truck that found a vintage car.</p>
+    <div class="play" data-step="0 1"><div class="pick wide" id="queries" role="group" aria-label="Choose one of the saved searches"></div></div>
+  </div>
+  <p class="cap"><span data-step="0">Green frames: the saved queries. A coloured square is the average colour of one photo. Grey squares stand for the rest of the gallery.</span><span data-step="1">Farther right means less similar: squared L2 distance. </span><span data-step="2">All results would fill <span id="screens"></span> screens like this one. </span><span data-step="1 2">STL-10, <span data-n="cbir.query_n"></span> test queries, gallery of <span data-n="cbir.gallery_n"></span> training images, one run.</span></p>
+  <p class="note">Now one square is one whole photo. Pick a query and watch the five nearest photos come to it. The photos are not shown, because their license is not clear, so you see their average colours. Correct means the same class, which is easier than true similarity.</p>
+</section>
+
+<section id="s6" aria-label="Read: a prompt against a trained head" data-sec="50" data-project="sentiment">
+  <div class="top">
+    <p class="kick"></p>
+    <h2 data-step="0">Which model reads reviews better?</h2>
+    <h2 data-step="1">The prompted model made fewer mistakes</h2>
+    <h2 data-step="2">But the test was not equal</h2>
+    <p data-step="0">RoBERTa learned from <span data-n="sentiment.train_n"></span> labelled reviews. Qwen only got a prompt.</p>
+    <p data-step="1">Qwen was right in <b data-n="sentiment.qwen_acc|%1"></b> of reviews, RoBERTa in <b data-n="sentiment.roberta_acc|%1"></b>.</p>
+    <p data-step="2">RoBERTa trained only its last part. Qwen read only the first <span data-n="sentiment.qwen_reads"></span> characters, RoBERTa up to <span data-n="sentiment.roberta_reads"></span> tokens.</p>
+  </div>
+  <p class="cap"><span data-step="0">The start of a real test review from IMDB. Qwen called it positive.</span><span data-step="1 2">One square is one mistake. The same <span data-n="sentiment.test_n"></span> IMDB test reviews for both, one run. </span><span data-step="2">This compares two setups, not two kinds of models.</span></p>
+  <p class="note">Ask the audience to vote first. Then show the mistakes: fewer squares are better. Say the limits aloud. RoBERTa was mostly frozen, and Qwen saw less text. We did not save single answers, so I cannot show a review where they disagree.</p>
+</section>
+
+<section id="s7" aria-label="Answer: fast is not the same as right" data-sec="50" data-project="llm">
+  <div class="top">
+    <p class="kick"></p>
+    <h2 data-step="0">Three small language models race</h2>
+    <h2 data-step="1">T5 is about <span data-n="llm.ratio|0"></span> times faster</h2>
+    <h2 data-step="2">Only the slowest did not guess</h2>
+    <p data-step="0">Every square will be one answer.</p>
+    <p data-step="1">It wins against TinyLlama by far. But is the fastest model also the most useful one?</p>
+    <p data-step="2">A trap question: the text says the number is not known. Two models gave one anyway.</p>
+  </div>
+  <p class="cap"><span data-step="0 1">A race of <span class="race"></span> seconds, computed from average times and shown 8 times faster. <span data-n="llm.calls"></span> answers per model on a cloud GPU. </span><span data-step="2">One question, one run. Quality score: <span data-n="llm.quality"></span>. This does not rank the models.</span></p>
+  <p class="note">The speed is the average time for one answer. T5 is far ahead. Then comes the trap: the text does not have the answer. Only TinyLlama says so. It is one question, so it is an example and not proof.</p>
+</section>
+
+<section id="s8" aria-label="All six projects" data-sec="35">
+  <div class="top">
+    <h2>Six projects, one grid</h2>
+    <p>Choose a block to see its question and result.</p>
+    <article data-card="mnist"><h3></h3><p class="ask"></p><p>It reads <span data-n="mnist.accuracy|%2"></span> of <span data-n="mnist.test_n"></span> test digits.</p></article>
+    <article data-card="denoise"><h3></h3><p class="ask"></p><p>Mostly. The training error is <span data-n="denoise.train_mse|3"></span> MSE. The test error was not measured.</p></article>
+    <article data-card="fashion"><h3></h3><p class="ask"></p><p>Not started. There is no result yet.</p></article>
+    <article data-card="cbir"><h3></h3><p class="ask"></p><p><span data-n="cbir.precision5|%2"></span> of the five nearest photos have the right class, for <span data-n="cbir.query_n"></span> test queries.</p></article>
+    <article data-card="sentiment"><h3></h3><p class="ask"></p><p>The prompt: <span data-n="sentiment.qwen_acc|%1"></span> against <span data-n="sentiment.roberta_acc|%1"></span>, on <span data-n="sentiment.test_n"></span> test reviews. The setups were not equal.</p></article>
+    <article data-card="llm"><h3></h3><p class="ask"></p><p>Not in this probe. The fastest took <span data-n="llm.t5_s|2"></span> s per answer, but guessed in a trap question.</p></article>
+  </div>
+  <p class="cap">The projects use different data. Do not compare their numbers.</p>
+  <div id="spots"></div>
+  <p class="note">This is the map of the talk. Click the block that the audience asks about. The link opens the folder on GitHub. The numbers come from different data, so they cannot be compared.</p>
+</section>
+
+<section id="s9" aria-label="What is solid and what is a first try" data-sec="25">
+  <div class="top">
+    <h2>Three results are measured. The rest is not solid yet</h2>
+    <p><b class="key full"></b>Filled: measured on test data.</p>
+    <p><b class="key"></b>Outline: a first try, or not started.</p>
+  </div>
+  <p class="cap">Denoising has no test error. The speed probe has only <span data-n="llm.calls"></span> answers per model and no quality score. Every result comes from one run.</p>
+  <p class="note">I want to be clear about what we know. Three projects have a number from test data. Two are first tries, and one is not started. All results come from a single run.</p>
+</section>
+
+<section id="s10" aria-label="The end: open the repository" data-sec="20">
+  <div class="top">
+    <h2 data-step="0">Open it and check the numbers</h2>
+    <p data-step="0">Every number has its file and cell in the repository.</p>
+    <p data-step="0"><a class="repo" target="_blank" rel="noopener"></a></p>
+    <h2 data-step="1">Credits</h2>
+    <dl id="credits" data-step="1"></dl>
+  </div>
+  <p class="cap" data-step="0">Code: MIT License, <span id="author"></span>. The code draws a few extra cells around the 784 squares, so that a phone can read it.</p>
+  <p class="note">The same squares are now a QR code. It opens the repository. The file facts.json shows where each number comes from. Thank you. Questions?</p>
+</section>
+
+<section id="s6" aria-label="Read: a prompt against a trained head" data-sec="50" data-project="sentiment">
+  <div class="top">
+    <p class="kick"></p>
+    <h2 data-step="0">Which model reads reviews better?</h2>
+    <h2 data-step="1">The prompted model made fewer mistakes</h2>
+    <h2 data-step="2">But the test was not equal</h2>
+    <p data-step="0">RoBERTa learned from <span data-n="sentiment.train_n"></span> labelled reviews. Qwen only got a prompt.</p>
+    <p data-step="1">Qwen was right in <b data-n="sentiment.qwen_acc|%1"></b> of reviews, RoBERTa in <b data-n="sentiment.roberta_acc|%1"></b>.</p>
+    <p data-step="2">RoBERTa trained only its last part. Qwen read only the first <span data-n="sentiment.qwen_reads"></span> characters, RoBERTa up to <span data-n="sentiment.roberta_reads"></span> tokens.</p>
+  </div>
+  <p class="cap"><span data-step="0">The start of a real test review from IMDB. Qwen called it positive.</span><span data-step="1 2">One square is one mistake. The same <span data-n="sentiment.test_n"></span> IMDB test reviews for both, one run. </span><span data-step="2">This compares two setups, not two kinds of models.</span></p>
+  <p class="note">Ask the audience to vote first. Then show the mistakes: fewer squares are better. Say the limits aloud. RoBERTa was mostly frozen, and Qwen saw less text. We did not save single answers, so I cannot show a review where they disagree.</p>
+</section>
+
+<section id="s7" aria-label="Answer: fast is not the same as right" data-sec="50" data-project="llm">
+  <div class="top">
+    <p class="kick"></p>
+    <h2 data-step="0">Three small language models race</h2>
+    <h2 data-step="1">T5 is about <span data-n="llm.ratio|0"></span> times faster</h2>
+    <h2 data-step="2">Only the slowest did not guess</h2>
+    <p data-step="0">Every square will be one answer.</p>
+    <p data-step="1">It wins against TinyLlama by far. But is the fastest model also the most useful one?</p>
+    <p data-step="2">A trap question: the text says the number is not known. Two models gave one anyway.</p>
+  </div>
+  <p class="cap"><span data-step="0 1">A race of <span class="race"></span> seconds, computed from average times and shown 8 times faster. <span data-n="llm.calls"></span> answers per model on a cloud GPU. </span><span data-step="2">One question, one run. Quality score: <span data-n="llm.quality"></span>. This does not rank the models.</span></p>
+  <p class="note">The speed is the average time for one answer. T5 is far ahead. Then comes the trap: the text does not have the answer. Only TinyLlama says so. It is one question, so it is an example and not proof.</p>
+</section>
+
+<section id="s8" aria-label="All six projects" data-sec="35">
+  <div class="top">
+    <h2>Six projects, one grid</h2>
+    <p>Choose a block to see its question and result.</p>
+    <article data-card="mnist"><h3></h3><p class="ask"></p><p>It reads <span data-n="mnist.accuracy|%2"></span> of <span data-n="mnist.test_n"></span> test digits.</p></article>
+    <article data-card="denoise"><h3></h3><p class="ask"></p><p>Mostly. The training error is <span data-n="denoise.train_mse|3"></span> MSE. The test error was not measured.</p></article>
+    <article data-card="fashion"><h3></h3><p class="ask"></p><p>Not started. There is no result yet.</p></article>
+    <article data-card="cbir"><h3></h3><p class="ask"></p><p><span data-n="cbir.precision5|%2"></span> of the five nearest photos have the right class, for <span data-n="cbir.query_n"></span> test queries.</p></article>
+    <article data-card="sentiment"><h3></h3><p class="ask"></p><p>The prompt: <span data-n="sentiment.qwen_acc|%1"></span> against <span data-n="sentiment.roberta_acc|%1"></span>, on <span data-n="sentiment.test_n"></span> test reviews. The setups were not equal.</p></article>
+    <article data-card="llm"><h3></h3><p class="ask"></p><p>Not in this probe. The fastest took <span data-n="llm.t5_s|2"></span> s per answer, but guessed in a trap question.</p></article>
+  </div>
+  <p class="cap">The projects use different data. Do not compare their numbers.</p>
+  <div id="spots"></div>
+  <p class="note">This is the map of the talk. Click the block that the audience asks about. The link opens the folder on GitHub. The numbers come from different data, so they cannot be compared.</p>
+</section>
+
+<section id="s9" aria-label="What is solid and what is a first try" data-sec="25">
+  <div class="top">
+    <h2>Three results are measured. The rest is not solid yet</h2>
+    <p><b class="key full"></b>Filled: measured on test data.</p>
+    <p><b class="key"></b>Outline: a first try, or not started.</p>
+  </div>
+  <p class="cap">Denoising has no test error. The speed probe has only <span data-n="llm.calls"></span> answers per model and no quality score. Every result comes from one run.</p>
+  <p class="note">I want to be clear about what we know. Three projects have a number from test data. Two are first tries, and one is not started. All results come from a single run.</p>
+</section>
+
+<section id="s10" aria-label="The end: open the repository" data-sec="20">
+  <div class="top">
+    <h2 data-step="0">Open it and check the numbers</h2>
+    <p data-step="0">Every number has its file and cell in the repository.</p>
+    <p data-step="0"><a class="repo" target="_blank" rel="noopener"></a></p>
+    <h2 data-step="1">Credits</h2>
+    <dl id="credits" data-step="1"></dl>
+  </div>
+  <p class="cap" data-step="0">Code: MIT License, <span id="author"></span>. The code draws a few extra cells around the 784 squares, so that a phone can read it.</p>
+  <p class="note">The same squares are now a QR code. It opens the repository. The file facts.json shows where each number comes from. Thank you. Questions?</p>
+</section>
+
+<section id="s6" aria-label="Read: a prompt against a trained head" data-sec="50" data-project="sentiment">
+  <div class="top">
+    <p class="kick"></p>
+    <h2 data-step="0">Which model reads reviews better?</h2>
+    <h2 data-step="1">The prompted model made fewer mistakes</h2>
+    <h2 data-step="2">But the test was not equal</h2>
+    <p data-step="0">RoBERTa learned from <span data-n="sentiment.train_n"></span> labelled reviews. Qwen only got a prompt.</p>
+    <p data-step="1">Qwen was right in <b data-n="sentiment.qwen_acc|%1"></b> of reviews, RoBERTa in <b data-n="sentiment.roberta_acc|%1"></b>.</p>
+    <p data-step="2">RoBERTa trained only its last part. Qwen read only the first <span data-n="sentiment.qwen_reads"></span> characters, RoBERTa up to <span data-n="sentiment.roberta_reads"></span> tokens.</p>
+  </div>
+  <p class="cap"><span data-step="0">The start of a real test review from IMDB. Qwen called it positive.</span><span data-step="1 2">One square is one mistake. The same <span data-n="sentiment.test_n"></span> IMDB test reviews for both, one run. </span><span data-step="2">This compares two setups, not two kinds of models.</span></p>
+  <p class="note">Ask the audience to vote first. Then show the mistakes: fewer squares are better. Say the limits aloud. RoBERTa was mostly frozen, and Qwen saw less text. We did not save single answers, so I cannot show a review where they disagree.</p>
+</section>
+
+<section id="s7" aria-label="Answer: fast is not the same as right" data-sec="50" data-project="llm">
+  <div class="top">
+    <p class="kick"></p>
+    <h2 data-step="0">Three small language models race</h2>
+    <h2 data-step="1">T5 is about <span data-n="llm.ratio|0"></span> times faster</h2>
+    <h2 data-step="2">Only the slowest did not guess</h2>
+    <p data-step="0">Every square will be one answer.</p>
+    <p data-step="1">It wins against TinyLlama by far. But is the fastest model also the most useful one?</p>
+    <p data-step="2">A trap question: the text says the number is not known. Two models gave one anyway.</p>
+  </div>
+  <p class="cap"><span data-step="0 1">A race of <span class="race"></span> seconds, computed from average times and shown 8 times faster. <span data-n="llm.calls"></span> answers per model on a cloud GPU. </span><span data-step="2">One question, one run. Quality score: <span data-n="llm.quality"></span>. This does not rank the models.</span></p>
+  <p class="note">The speed is the average time for one answer. T5 is far ahead. Then comes the trap: the text does not have the answer. Only TinyLlama says so. It is one question, so it is an example and not proof.</p>
+</section>
+
+<section id="s8" aria-label="All six projects" data-sec="35">
+  <div class="top">
+    <h2>Six projects, one grid</h2>
+    <p>Choose a block to see its question and result.</p>
+    <article data-card="mnist"><h3></h3><p class="ask"></p><p>It reads <span data-n="mnist.accuracy|%2"></span> of <span data-n="mnist.test_n"></span> test digits.</p></article>
+    <article data-card="denoise"><h3></h3><p class="ask"></p><p>Mostly. The training error is <span data-n="denoise.train_mse|3"></span> MSE. The test error was not measured.</p></article>
+    <article data-card="fashion"><h3></h3><p class="ask"></p><p>Not started. There is no result yet.</p></article>
+    <article data-card="cbir"><h3></h3><p class="ask"></p><p><span data-n="cbir.precision5|%2"></span> of the five nearest photos have the right class, for <span data-n="cbir.query_n"></span> test queries.</p></article>
+    <article data-card="sentiment"><h3></h3><p class="ask"></p><p>The prompt: <span data-n="sentiment.qwen_acc|%1"></span> against <span data-n="sentiment.roberta_acc|%1"></span>, on <span data-n="sentiment.test_n"></span> test reviews. The setups were not equal.</p></article>
+    <article data-card="llm"><h3></h3><p class="ask"></p><p>Not in this probe. The fastest took <span data-n="llm.t5_s|2"></span> s per answer, but guessed in a trap question.</p></article>
+  </div>
+  <p class="cap">The projects use different data. Do not compare their numbers.</p>
+  <div id="spots"></div>
+  <p class="note">This is the map of the talk. Click the block that the audience asks about. The link opens the folder on GitHub. The numbers come from different data, so they cannot be compared.</p>
+</section>
+
+<section id="s9" aria-label="What is solid and what is a first try" data-sec="25">
+  <div class="top">
+    <h2>Three results are measured. The rest is not solid yet</h2>
+    <p><b class="key full"></b>Filled: measured on test data.</p>
+    <p><b class="key"></b>Outline: a first try, or not started.</p>
+  </div>
+  <p class="cap">Denoising has no test error. The speed probe has only <span data-n="llm.calls"></span> answers per model and no quality score. Every result comes from one run.</p>
+  <p class="note">I want to be clear about what we know. Three projects have a number from test data. Two are first tries, and one is not started. All results come from a single run.</p>
+</section>
+
+<section id="s10" aria-label="The end: open the repository" data-sec="20">
+  <div class="top">
+    <h2 data-step="0">Open it and check the numbers</h2>
+    <p data-step="0">Every number has its file and cell in the repository.</p>
+    <p data-step="0"><a class="repo" target="_blank" rel="noopener"></a></p>
+    <h2 data-step="1">Credits</h2>
+    <dl id="credits" data-step="1"></dl>
+  </div>
+  <p class="cap" data-step="0">Code: MIT License, <span id="author"></span>. The code draws a few extra cells around the 784 squares, so that a phone can read it.</p>
+  <p class="note">The same squares are now a QR code. It opens the repository. The file facts.json shows where each number comes from. Thank you. Questions?</p>
+</section>
+
+</main>
+<div id="labels" aria-hidden="true"></div>
+<nav id="progress" aria-label="Scenes"></nav>
+<button id="ask" type="button" aria-label="Keys and help">?</button>
+<div id="live" class="hide" aria-live="polite"></div>
+<div id="overview" class="sheet" hidden></div>
+<div id="help" class="sheet" hidden>
+  <h2>Keys</h2>
+  <dl><dt>→ Space PageDown</dt><dd>next</dd><dt>← PageUp</dt><dd>back</dd><dt>F</dt><dd>full screen</dd><dt>O</dt><dd>all scenes</dd><dt>N</dt><dd>speaker notes</dd><dt>?</dt><dd>this help</dd></dl>
+  <p>On a phone, swipe left or right.</p>
+  <button type="button">Close</button>
+</div>
+<aside id="notes" hidden></aside>
+<script src="js/data.js"></script>
+<script src="js/grid.js"></script>
+<script src="js/deck.js"></script>
+<script src="js/scenes.js"></script>
+<script>DECK.start();</script>
+</body>
+</html>

@@ -1,0 +1,872 @@
+{
+  "_about": "Every number shown in the READMEs and in the presentation comes from here. 'cell' counts notebook cells from 0. 'commit' means the output was cleared later and is read from git history. 'evidence' is the exact text in that source. Nothing was re-run.",
+  "repo": {
+    "url": "https://github.com/artyz1200-hub/Machine_learning_labs",
+    "pages": "https://artyz1200-hub.github.io/Machine_learning_labs/presentation/",
+    "author": "Artur Zavistovskyi",
+    "license": "MIT"
+  },
+  "projects": {
+    "mnist": {
+      "name": "MNIST classifier",
+      "folder": "Mnist-classifier-pytorch",
+      "color": "#FFD23F",
+      "status": "measured",
+      "question": "Can a very small network read handwritten digits?",
+      "data": "MNIST, 28 × 28 grayscale. Trained on the training split, measured on the full test split.",
+      "input_size": {
+        "value": "28 × 28 = 784",
+        "source": {
+          "file": "Mnist-classifier-pytorch/simple_mnist_nn.ipynb",
+          "cell": 5,
+          "evidence": "in_features=784"
+        }
+      },
+      "method": "One hidden layer of 128 units with ReLU. Adam, learning rate 0.001, 3 epochs, batch size 64.",
+      "facts": {
+        "accuracy": {
+          "value": 97.52,
+          "unit": "%",
+          "split": "test",
+          "n": 10000,
+          "source": {
+            "file": "Mnist-classifier-pytorch/simple_mnist_nn.ipynb",
+            "cell": 9,
+            "evidence": "Test accuracy: 97.52%"
+          }
+        },
+        "test_n": {
+          "value": 10000,
+          "unit": "images",
+          "split": "test",
+          "source": {
+            "file": "Mnist-denoising-autoencoder/mnist_denoising_autoencoder.ipynb",
+            "cell": 3,
+            "evidence": "Test samples: 10,000"
+          },
+          "note": "Same torchvision MNIST test split. The classifier notebook does not print its size."
+        },
+        "wrong": {
+          "value": 248,
+          "unit": "images",
+          "split": "test",
+          "derived": "10,000 × (100% − 97.52%)",
+          "from": [
+            "accuracy",
+            "test_n"
+          ]
+        },
+        "loss_epoch_1": {
+          "value": 0.1754,
+          "unit": "cross-entropy, last batch only",
+          "split": "train",
+          "source": {
+            "file": "Mnist-classifier-pytorch/simple_mnist_nn.ipynb",
+            "cell": 7,
+            "evidence": "Epoch 1 completed. Loss: 0.1754"
+          }
+        },
+        "loss_epoch_3": {
+          "value": 0.0444,
+          "unit": "cross-entropy, last batch only",
+          "split": "train",
+          "source": {
+            "file": "Mnist-classifier-pytorch/simple_mnist_nn.ipynb",
+            "cell": 7,
+            "evidence": "Epoch 3 completed. Loss: 0.0444"
+          }
+        },
+        "saved_errors": {
+          "value": "not recorded",
+          "note": "All 8 saved test predictions are correct (cell 13). No wrong prediction was saved."
+        },
+        "loss_epoch_2": {
+          "value": 0.0134,
+          "unit": "cross-entropy, last batch only",
+          "split": "train",
+          "source": {
+            "file": "Mnist-classifier-pytorch/simple_mnist_nn.ipynb",
+            "cell": 7,
+            "evidence": "Epoch 2 completed. Loss: 0.0134"
+          }
+        },
+        "first_answer": {
+          "value": 7,
+          "unit": "model answer for the first test image, correct",
+          "split": "test",
+          "source": {
+            "file": "Mnist-classifier-pytorch/ph/image_1.png",
+            "where": "image",
+            "evidence": "Pred: 7 (True: 7)"
+          }
+        }
+      },
+      "limits": [
+        "One run. No random seed is set, so a new run will give a slightly different number.",
+        "The printed loss is the loss of the last batch of each epoch, not the epoch average.",
+        "Cell execution numbers jump from 5 to 9 before training, so extra training before the saved run cannot be ruled out.",
+        "No validation split and no saved errors."
+      ],
+      "images": [
+        "Mnist-classifier-pytorch/ph/image.png",
+        "Mnist-classifier-pytorch/ph/image_1.png"
+      ],
+      "link": "Mnist-classifier-pytorch"
+    },
+    "denoise": {
+      "name": "MNIST denoising autoencoder",
+      "folder": "Mnist-denoising-autoencoder",
+      "color": "#4FE0D0",
+      "status": "preliminary",
+      "question": "Can a network remove noise from a digit?",
+      "data": "MNIST, 28 × 28 grayscale, 60,000 training images. Gaussian noise with factor 0.5 is added, then clipped to 0–1.",
+      "input_size": {
+        "value": "28 × 28 = 784",
+        "source": {
+          "file": "Mnist-denoising-autoencoder/mnist_denoising_autoencoder.ipynb",
+          "cell": 6,
+          "evidence": "in_features=784"
+        }
+      },
+      "method": "Fully connected autoencoder, 784 → 256 → 128 → 64 and back. MSE loss, Adam, 8 epochs.",
+      "facts": {
+        "train_n": {
+          "value": 60000,
+          "unit": "images",
+          "split": "train",
+          "source": {
+            "file": "Mnist-denoising-autoencoder/mnist_denoising_autoencoder.ipynb",
+            "cell": 3,
+            "evidence": "Train samples: 60,000"
+          }
+        },
+        "train_mse_first": {
+          "value": 0.063876,
+          "unit": "MSE, epoch 1 average",
+          "split": "train",
+          "n": 60000,
+          "source": {
+            "file": "Mnist-denoising-autoencoder/mnist_denoising_autoencoder.ipynb",
+            "cell": 8,
+            "evidence": "Epoch 01/8 | Loss: 0.063876"
+          }
+        },
+        "train_mse": {
+          "value": 0.021319,
+          "unit": "MSE, epoch 8 average",
+          "split": "train",
+          "n": 60000,
+          "source": {
+            "file": "Mnist-denoising-autoencoder/mnist_denoising_autoencoder.ipynb",
+            "cell": 8,
+            "evidence": "Epoch 08/8 | Loss: 0.021319"
+          }
+        },
+        "test_mse": {
+          "value": "not recorded",
+          "split": "test",
+          "note": "The notebook never computes a test error."
+        },
+        "examples": {
+          "value": 8,
+          "unit": "saved examples",
+          "split": "test",
+          "source": {
+            "file": "Mnist-denoising-autoencoder/mnist_denoising_autoencoder.ipynb",
+            "cell": 10,
+            "where": "code",
+            "evidence": "num_examples = 8"
+          }
+        },
+        "latent": {
+          "value": 64,
+          "unit": "numbers in the bottleneck",
+          "source": {
+            "file": "Mnist-denoising-autoencoder/mnist_denoising_autoencoder.ipynb",
+            "cell": 6,
+            "evidence": "out_features=64"
+          }
+        }
+      },
+      "limits": [
+        "The error was measured on training data only. Test quality is visible in 8 saved pictures, not in a number.",
+        "Only one kind of noise at one level was tried.",
+        "Some digits come back blurred. The last saved example, a 9, loses its shape."
+      ],
+      "images": [
+        "Mnist-denoising-autoencoder/ph/1.png",
+        "Mnist-denoising-autoencoder/ph/den_res.png",
+        "Mnist-denoising-autoencoder/ph/train_loss.png"
+      ],
+      "link": "Mnist-denoising-autoencoder"
+    },
+    "fashion": {
+      "name": "Fashion-MNIST CNN",
+      "folder": "Fashion-mnist-cnn",
+      "color": "#FF7AB6",
+      "status": "not started",
+      "question": "Does the same grid still work when the pictures are clothes?",
+      "data": "not recorded",
+      "input_size": {
+        "value": "not recorded",
+        "note": "There is no code, so the input size cannot be checked."
+      },
+      "method": "not recorded",
+      "facts": {
+        "result": {
+          "value": "not recorded",
+          "note": "The folder holds one file, requirements.txt. The old README said 'in progress'."
+        }
+      },
+      "limits": [
+        "No code, no data and no result yet."
+      ],
+      "images": [],
+      "link": "Fashion-mnist-cnn"
+    },
+    "cbir": {
+      "name": "Image search with DINOv2",
+      "folder": "СBIR_image_search_engine",
+      "color": "#7BE36B",
+      "status": "measured",
+      "question": "Can a model that never saw our labels find similar photos?",
+      "data": "STL-10, 10 classes. Gallery: 5,000 training images. Queries: 8,000 test images.",
+      "input_size": {
+        "value": "96 × 96, resized to 224 × 224",
+        "note": "From a code comment, cell 13."
+      },
+      "method": "Frozen DINOv2-base turns each photo into 768 numbers. FAISS finds the 5 nearest by exact L2 distance.",
+      "facts": {
+        "precision5": {
+          "value": 99.41,
+          "unit": "%",
+          "split": "test queries against training gallery",
+          "n": 8000,
+          "source": {
+            "file": "СBIR_image_search_engine/dinov2_faiss_image_retrieval (1).ipynb",
+            "commit": "f60d9ae",
+            "cell": 19,
+            "evidence": "Mean Precision @ Top-5: 99.41%"
+          }
+        },
+        "wrong": {
+          "value": 235,
+          "unit": "neighbours",
+          "split": "test queries against training gallery",
+          "n": 40000,
+          "source": {
+            "file": "СBIR_image_search_engine/dinov2_faiss_image_retrieval (1).ipynb",
+            "commit": "f60d9ae",
+            "cell": 21,
+            "evidence": "Total Retrieval Mismatches across Top-K slots: 235"
+          }
+        },
+        "gallery_n": {
+          "value": 5000,
+          "unit": "images",
+          "split": "train",
+          "source": {
+            "file": "СBIR_image_search_engine/dinov2_faiss_image_retrieval (1).ipynb",
+            "commit": "f60d9ae",
+            "cell": 3,
+            "evidence": "5,000 / 8,000"
+          }
+        },
+        "query_n": {
+          "value": 8000,
+          "unit": "images",
+          "split": "test",
+          "source": {
+            "file": "СBIR_image_search_engine/dinov2_faiss_image_retrieval (1).ipynb",
+            "commit": "f60d9ae",
+            "cell": 3,
+            "evidence": "5,000 / 8,000"
+          }
+        },
+        "slots": {
+          "value": 40000,
+          "unit": "neighbours",
+          "derived": "8,000 queries × 5 neighbours",
+          "from": [
+            "query_n"
+          ]
+        },
+        "car_truck": {
+          "value": 0.02,
+          "unit": "share of neighbours of cars that are trucks",
+          "split": "test",
+          "source": {
+            "file": "СBIR_image_search_engine/2.png",
+            "where": "image",
+            "evidence": "row car, column truck: 0.02"
+          }
+        },
+        "searches": {
+          "value": 5,
+          "unit": "saved searches",
+          "source": {
+            "file": "СBIR_image_search_engine/1.png",
+            "where": "image",
+            "evidence": "5 rows, each with a query and 5 neighbours"
+          },
+          "note": "Distances are what FAISS IndexFlatL2 returns: squared L2.",
+          "rows": [
+            {
+              "query": "dog",
+              "found": [
+                "dog",
+                "dog",
+                "dog",
+                "dog",
+                "dog"
+              ],
+              "dist": [
+                0.59,
+                0.75,
+                0.85,
+                0.86,
+                0.89
+              ]
+            },
+            {
+              "query": "truck",
+              "found": [
+                "truck",
+                "truck",
+                "truck",
+                "truck",
+                "truck"
+              ],
+              "dist": [
+                0.79,
+                0.79,
+                0.8,
+                0.84,
+                0.84
+              ]
+            },
+            {
+              "query": "dog",
+              "found": [
+                "dog",
+                "dog",
+                "dog",
+                "dog",
+                "dog"
+              ],
+              "dist": [
+                0.9,
+                0.9,
+                1.02,
+                1.06,
+                1.08
+              ]
+            },
+            {
+              "query": "car",
+              "found": [
+                "car",
+                "car",
+                "car",
+                "car",
+                "car"
+              ],
+              "dist": [
+                0.55,
+                0.59,
+                0.62,
+                0.62,
+                0.63
+              ]
+            },
+            {
+              "query": "car",
+              "found": [
+                "car",
+                "car",
+                "car",
+                "car",
+                "car"
+              ],
+              "dist": [
+                0.55,
+                0.67,
+                0.81,
+                0.83,
+                0.89
+              ]
+            }
+          ]
+        },
+        "failure": {
+          "value": "truck → car",
+          "unit": "one saved mistake, at rank 2",
+          "source": {
+            "file": "СBIR_image_search_engine/3.png",
+            "where": "image",
+            "evidence": "True Label: TRUCK. Mismatched Neighbor (Rank 2). Retrieved Label: CAR"
+          }
+        },
+        "truck_car": {
+          "value": 0.01,
+          "unit": "share of neighbours of trucks that are cars",
+          "split": "test",
+          "source": {
+            "file": "СBIR_image_search_engine/2.png",
+            "where": "image",
+            "evidence": "row truck, column car: 0.01"
+          }
+        },
+        "cat_dog": {
+          "value": 0.01,
+          "unit": "share of neighbours of cats that are dogs",
+          "split": "test",
+          "source": {
+            "file": "СBIR_image_search_engine/2.png",
+            "where": "image",
+            "evidence": "row cat, column dog: 0.01"
+          }
+        },
+        "extract_seconds": {
+          "value": 189,
+          "unit": "seconds for 13,000 photos",
+          "derived": "1:08 + 2:01",
+          "source": {
+            "file": "СBIR_image_search_engine/dinov2_faiss_image_retrieval (1).ipynb",
+            "commit": "f60d9ae",
+            "cell": 15,
+            "evidence": "313/313 [01:08<00:00"
+          }
+        }
+      },
+      "limits": [
+        "A result counts as correct when the class label matches. That is easier than judging real visual similarity.",
+        "STL-10 comes from ImageNet, and DINOv2 was pretrained on 142 million images. Overlap was not checked.",
+        "Only 10 classes and one run.",
+        "The current notebook has no saved outputs. The numbers come from an older version in git."
+      ],
+      "images": [
+        "СBIR_image_search_engine/2.png"
+      ],
+      "images_not_shown": [
+        "СBIR_image_search_engine/1.png",
+        "СBIR_image_search_engine/3.png"
+      ],
+      "images_not_shown_reason": "They contain STL-10 photos. STL-10 takes them from ImageNet and gives no clear license to show them.",
+      "link": "%D0%A1BIR_image_search_engine"
+    },
+    "sentiment": {
+      "name": "RoBERTa vs Qwen: sentiment",
+      "folder": "Roberta_vs_Qwen_sentiment",
+      "color": "#FF7D4D",
+      "status": "measured",
+      "question": "Which reads reviews better: a small trained head, or an LLM that only gets a prompt?",
+      "data": "IMDB movie reviews. 5,000 for training the RoBERTa head, the same 1,000 test reviews for both models.",
+      "method": "RoBERTa-base is frozen and only a new classification head is trained for 1 epoch. Qwen2.5-1.5B-Instruct gets a zero-shot prompt.",
+      "facts": {
+        "roberta_acc": {
+          "value": 80.4,
+          "unit": "%",
+          "split": "test",
+          "n": 1000,
+          "source": {
+            "file": "Roberta_vs_Qwen_sentiment/llm-sentiment-benchmarking.ipynb",
+            "commit": "ea5084b",
+            "cell": 9,
+            "evidence": "RoBERTa Test Accuracy: 0.8040"
+          }
+        },
+        "qwen_acc": {
+          "value": 87.9,
+          "unit": "%",
+          "split": "test",
+          "n": 1000,
+          "source": {
+            "file": "Roberta_vs_Qwen_sentiment/llm-sentiment-benchmarking.ipynb",
+            "commit": "ea5084b",
+            "cell": 12,
+            "evidence": "Zero-Shot Accuracy: 0.8790"
+          }
+        },
+        "gap": {
+          "value": 7.5,
+          "unit": "percentage points",
+          "split": "test",
+          "derived": "87.9 − 80.4",
+          "from": [
+            "roberta_acc",
+            "qwen_acc"
+          ]
+        },
+        "train_n": {
+          "value": 5000,
+          "unit": "reviews",
+          "split": "train",
+          "source": {
+            "file": "Roberta_vs_Qwen_sentiment/llm-sentiment-benchmarking.ipynb",
+            "commit": "ea5084b",
+            "cell": 3,
+            "evidence": "Training samples: 5000, Test samples: 1000"
+          }
+        },
+        "test_n": {
+          "value": 1000,
+          "unit": "reviews",
+          "split": "test",
+          "source": {
+            "file": "Roberta_vs_Qwen_sentiment/llm-sentiment-benchmarking.ipynb",
+            "commit": "ea5084b",
+            "cell": 3,
+            "evidence": "Training samples: 5000, Test samples: 1000"
+          }
+        },
+        "roberta_fp": {
+          "value": 77,
+          "unit": "negative reviews called positive",
+          "split": "test",
+          "n": 515,
+          "source": {
+            "file": "Roberta_vs_Qwen_sentiment/image.png",
+            "where": "image",
+            "evidence": "438 77 / 119 366"
+          }
+        },
+        "roberta_fn": {
+          "value": 119,
+          "unit": "positive reviews called negative",
+          "split": "test",
+          "n": 485,
+          "source": {
+            "file": "Roberta_vs_Qwen_sentiment/image.png",
+            "where": "image",
+            "evidence": "438 77 / 119 366"
+          }
+        },
+        "qwen_fp": {
+          "value": 19,
+          "unit": "negative reviews called positive",
+          "split": "test",
+          "n": 515,
+          "source": {
+            "file": "Roberta_vs_Qwen_sentiment/image-1.png",
+            "where": "image",
+            "evidence": "496 19 / 102 383"
+          }
+        },
+        "qwen_fn": {
+          "value": 102,
+          "unit": "positive reviews called negative",
+          "split": "test",
+          "n": 485,
+          "source": {
+            "file": "Roberta_vs_Qwen_sentiment/image-1.png",
+            "where": "image",
+            "evidence": "496 19 / 102 383"
+          }
+        },
+        "roberta_wrong": {
+          "value": 196,
+          "unit": "reviews",
+          "split": "test",
+          "n": 1000,
+          "derived": "77 + 119",
+          "from": [
+            "roberta_fp",
+            "roberta_fn"
+          ]
+        },
+        "qwen_wrong": {
+          "value": 121,
+          "unit": "reviews",
+          "split": "test",
+          "n": 1000,
+          "derived": "19 + 102",
+          "from": [
+            "qwen_fp",
+            "qwen_fn"
+          ]
+        },
+        "roberta_val_loss": {
+          "value": 0.668391,
+          "unit": "cross-entropy",
+          "split": "test",
+          "n": 1000,
+          "source": {
+            "file": "Roberta_vs_Qwen_sentiment/llm-sentiment-benchmarking.ipynb",
+            "commit": "ea5084b",
+            "cell": 7,
+            "evidence": "0.668391"
+          },
+          "note": "Guessing at random gives 0.693. The head learned very little in one epoch."
+        },
+        "qwen_seconds": {
+          "value": 40.1,
+          "unit": "seconds for 1,000 reviews, batch size 8",
+          "split": "test",
+          "n": 1000,
+          "source": {
+            "file": "Roberta_vs_Qwen_sentiment/llm-sentiment-benchmarking.ipynb",
+            "commit": "ea5084b",
+            "cell": 12,
+            "evidence": "Inference complete in 40.1 seconds"
+          }
+        },
+        "qwen_offlist": {
+          "value": 1,
+          "unit": "answer outside 'positive' or 'negative'",
+          "split": "test",
+          "n": 1000,
+          "source": {
+            "file": "Roberta_vs_Qwen_sentiment/llm-sentiment-benchmarking.ipynb",
+            "commit": "ea5084b",
+            "cell": 15,
+            "evidence": "neutral          1"
+          }
+        },
+        "disagreements": {
+          "value": "not recorded",
+          "note": "Predictions per review were not saved for RoBERTa, so no example where the models disagree can be shown."
+        },
+        "train_balance": {
+          "value": "2,477 negative, 2,523 positive",
+          "split": "train",
+          "source": {
+            "file": "Roberta_vs_Qwen_sentiment/llm-sentiment-benchmarking.ipynb",
+            "commit": "ea5084b",
+            "cell": 3,
+            "evidence": "Negative: 2477, Positive: 2523"
+          }
+        },
+        "roberta_params": {
+          "value": 124647170,
+          "unit": "parameters",
+          "source": {
+            "file": "Roberta_vs_Qwen_sentiment/llm-sentiment-benchmarking.ipynb",
+            "commit": "ea5084b",
+            "cell": 5,
+            "evidence": "124,647,170"
+          }
+        },
+        "qwen_params": {
+          "value": 1543714304,
+          "unit": "parameters",
+          "source": {
+            "file": "Roberta_vs_Qwen_sentiment/llm-sentiment-benchmarking.ipynb",
+            "commit": "ea5084b",
+            "cell": 11,
+            "evidence": "1,543,714,304"
+          }
+        },
+        "qwen_reads": {
+          "value": 512,
+          "unit": "characters of each review at most",
+          "source": {
+            "file": "Roberta_vs_Qwen_sentiment/llm-sentiment-benchmarking.ipynb",
+            "cell": 12,
+            "where": "code",
+            "evidence": "text[:512]"
+          }
+        },
+        "roberta_reads": {
+          "value": 512,
+          "unit": "tokens of each review at most",
+          "source": {
+            "file": "Roberta_vs_Qwen_sentiment/llm-sentiment-benchmarking.ipynb",
+            "cell": 5,
+            "where": "code",
+            "evidence": "max_length=512"
+          }
+        },
+        "sample": {
+          "value": "I loved this movie!",
+          "unit": "start of a test review; Qwen answered positive",
+          "split": "test",
+          "source": {
+            "file": "Roberta_vs_Qwen_sentiment/llm-sentiment-benchmarking.ipynb",
+            "commit": "ea5084b",
+            "cell": 12,
+            "evidence": "I loved this movie! So worth"
+          }
+        }
+      },
+      "limits": [
+        "Not an equal test. RoBERTa learned from 5,000 labelled reviews but only in a small head on frozen weights. Qwen got no training.",
+        "The models did not read the same text. RoBERTa read up to 512 tokens. Qwen read only the first 512 characters of each review.",
+        "RoBERTa was not fully fine-tuned, so this is not its best score.",
+        "One run on 1,000 test reviews.",
+        "The current notebook has no saved outputs. The numbers come from an older version in git."
+      ],
+      "images": [
+        "Roberta_vs_Qwen_sentiment/image.png",
+        "Roberta_vs_Qwen_sentiment/image-1.png",
+        "Roberta_vs_Qwen_sentiment/image-2.png"
+      ],
+      "link": "Roberta_vs_Qwen_sentiment"
+    },
+    "llm": {
+      "name": "Small language models: speed and answers",
+      "folder": "Benchmarking Lightweight Local LLMs",
+      "color": "#6FA8FF",
+      "status": "preliminary",
+      "question": "Is the fastest small language model also the most useful one?",
+      "data": "6 hand-written tasks: 2 summaries, 2 translations, 2 questions. Each has a simple and an advanced prompt.",
+      "method": "T5-small, Qwen2.5-0.5B-Instruct and TinyLlama-1.1B-Chat. Up to 100 new tokens. Qwen and TinyLlama sample at temperature 0.7.",
+      "hardware": {
+        "value": "NVIDIA Tesla T4 in Google Colab",
+        "source": {
+          "file": "Benchmarking Lightweight Local LLMs/README.md",
+          "commit": "ea83610",
+          "evidence": "NVIDIA Tesla T4 (16GB VRAM)"
+        },
+        "note": "Not a local computer. No notebook output confirms it."
+      },
+      "precision": {
+        "value": "float16 for Qwen and TinyLlama, library default for T5. No quantization.",
+        "source": {
+          "file": "Benchmarking Lightweight Local LLMs/Benchmarking.ipynb",
+          "cell": 2,
+          "where": "code",
+          "evidence": "torch.float16"
+        }
+      },
+      "facts": {
+        "t5_s": {
+          "value": 0.17,
+          "unit": "seconds per answer, average",
+          "n": 12,
+          "source": {
+            "file": "Benchmarking Lightweight Local LLMs/Benchmarking.ipynb",
+            "cell": 5,
+            "where": "code",
+            "evidence": "avg_durations = [0.17, 1.44, 2.60]"
+          }
+        },
+        "qwen_s": {
+          "value": 1.44,
+          "unit": "seconds per answer, average",
+          "n": 12,
+          "source": {
+            "file": "Benchmarking Lightweight Local LLMs/Benchmarking.ipynb",
+            "cell": 5,
+            "where": "code",
+            "evidence": "avg_durations = [0.17, 1.44, 2.60]"
+          }
+        },
+        "llama_s": {
+          "value": 2.6,
+          "unit": "seconds per answer, average",
+          "n": 12,
+          "source": {
+            "file": "Benchmarking Lightweight Local LLMs/Benchmarking.ipynb",
+            "cell": 5,
+            "where": "code",
+            "evidence": "avg_durations = [0.17, 1.44, 2.60]"
+          }
+        },
+        "calls": {
+          "value": 12,
+          "unit": "answers per model",
+          "derived": "6 tasks × 2 prompts, one run each",
+          "source": {
+            "file": "Benchmarking Lightweight Local LLMs/Benchmarking.ipynb",
+            "cell": 4,
+            "where": "code",
+            "evidence": "for prompt_type in [\"simple\", \"advanced\"]"
+          }
+        },
+        "ratio": {
+          "value": 15.3,
+          "unit": "times faster, T5 against TinyLlama",
+          "derived": "2.60 / 0.17",
+          "from": [
+            "llama_s",
+            "t5_s"
+          ]
+        },
+        "raw_times": {
+          "value": "not recorded",
+          "note": "The 12 single times were not saved. The averages are typed into the chart code by hand."
+        },
+        "quality": {
+          "value": "not recorded",
+          "note": "No quality score exists. The answers were read by a person."
+        },
+        "tokens_per_second": {
+          "value": "not recorded",
+          "note": "Answers differ in length, so seconds per answer is not pure speed."
+        },
+        "trap": {
+          "value": "1 of 3 models refused to guess",
+          "unit": "advanced prompt, question with no answer in the text",
+          "n": 1,
+          "source": {
+            "file": "Benchmarking Lightweight Local LLMs/README.md",
+            "commit": "ea83610",
+            "evidence": "Information not available in context. Tesla did not specify the breakdown"
+          },
+          "answers": {
+            "T5-small": "484,000",
+            "Qwen2.5-0.5B": "The Tesla vehicle was delivered over 484,000 in the United States market.",
+            "TinyLlama-1.1B": "Information not available in context. Tesla did not specify the breakdown of sales …"
+          },
+          "correct": [
+            "TinyLlama-1.1B"
+          ]
+        },
+        "qwen_chars": {
+          "value": [
+            241,
+            113
+          ],
+          "unit": "characters per answer, simple and advanced prompt",
+          "n": 6,
+          "source": {
+            "file": "Benchmarking Lightweight Local LLMs/Benchmarking.ipynb",
+            "cell": 6,
+            "where": "code",
+            "evidence": "simple_lengths = [71, 241, 255]"
+          },
+          "note": "The saved answers in the old README give 242 and 115."
+        },
+        "llama_chars": {
+          "value": [
+            255,
+            291
+          ],
+          "unit": "characters per answer, simple and advanced prompt",
+          "n": 6,
+          "source": {
+            "file": "Benchmarking Lightweight Local LLMs/Benchmarking.ipynb",
+            "cell": 6,
+            "where": "code",
+            "evidence": "advanced_lengths = [84, 113, 291]"
+          },
+          "note": "Does not match the saved answers, which give about 310 and 335. Not used in the presentation."
+        }
+      },
+      "limits": [
+        "A small probe, not a benchmark: 12 answers per model, one run, random sampling without a seed.",
+        "There is no quality score.",
+        "The notebook has no saved outputs. The times are typed into the chart code, so they cannot be checked.",
+        "It ran on a cloud GPU, not on a local computer."
+      ],
+      "images": [
+        "Benchmarking Lightweight Local LLMs/1.png",
+        "Benchmarking Lightweight Local LLMs/2.png"
+      ],
+      "link": "Benchmarking%20Lightweight%20Local%20LLMs"
+    }
+  },
+  "credits": {
+    "MNIST": "Yann LeCun and Corinna Cortes. CC BY-SA 3.0 according to Keras; the Hugging Face copy says MIT.",
+    "STL-10": "Adam Coates, Honglak Lee, Andrew Ng. Photos come from ImageNet. No clear license, so no photo is shown.",
+    "IMDB reviews": "Maas et al., 2011. License on Hugging Face: other.",
+    "DINOv2-base": "Meta AI, Apache 2.0",
+    "RoBERTa-base": "Facebook AI, MIT",
+    "Qwen2.5-1.5B-Instruct, Qwen2.5-0.5B-Instruct": "Alibaba Cloud, Apache 2.0",
+    "TinyLlama-1.1B-Chat-v1.0": "TinyLlama team, Apache 2.0",
+    "T5-small": "Google, Apache 2.0",
+    "Departure Mono": "Helena Zhang, SIL Open Font License 1.1",
+    "IBM Plex Sans": "IBM, SIL Open Font License 1.1"
+  }
+}

@@ -1,66 +1,53 @@
-# Content-Based Image Retrieval (CBIR) Engine using Self-Supervised Embeddings
+# Image search with DINOv2
 
-This project implements a high-performance **Semantic Image Search & Retrieval Engine** utilizing Meta's State-of-the-Art **DINOv2** Vision Transformer (ViT) for dense feature extraction and Facebook AI's **FAISS** for fast, optimized vector similarity operations. 
+**Can a model that never saw our labels find similar photos?**
 
-By mapping unstructured image data into a continuous latent space where visual concepts, textures, and contexts align, the engine achieves an outstanding **99.41% Mean Precision @ Top-5** on out-of-distribution evaluation data.
+## Result
 
----
+Yes. On average, **99.41%** of the five nearest photos have the same class as the query. That is 235 wrong neighbours out of 40,000.
 
-## 📊 Core Performance Metrics & Hardware Execution
+![Confusion matrix for 10 classes. Almost everything is on the diagonal. The largest mix-up is cars that find trucks, 2%](2.png)
 
-| Metric / Parameter | Value / Specification |
-| :--- | :--- |
-| **Feature Extractor Model** | `facebook/dinov2-base` (Self-Supervised ViT) |
-| **Output Latent Dimension** | 768 dimensions per image vector |
-| **Vector Index Type** | `faiss.IndexFlatL2` (Exact L2 Euclidean Match) |
-| **Hardware Accelerator** | NVIDIA Tesla T4 GPU |
-| **Feature Extraction Time** | ~3 minutes total execution time (8,000 test / 5,000 train) |
-| **Dataset Configuration** | STL-10 (10 Classes) |
-| **Total Gallery Mismatches** | 235 slots missed across 40,000 retrieval ranks |
-| **Retrieval Accuracy (Mean Precision @ Top-5)** | **99.41%** |
+Each row is the class of the query. Each column is the class of the photo that was found. Cars find trucks in 2% of cases, trucks find cars in 1%, and cats find dogs in 1%.
 
----
+One saved mistake is a red vintage truck. Its second neighbour is a dark green vintage car. Both have round headlights and a chrome front, so the mix-up is easy to understand.
 
-## 🚀 Pipeline Architecture
+## Data
 
-1. **Data Engineering:** Serialization of nominal target classes into dense categorical layouts via PyTorch One-Hot Encoding (`torch.Size([5000, 10])`). Subsampling and structural transformation of standard target arrays (`(3, 96, 96)`) to match requirements of ViT backbones ($224 \times 224$ pixels).
-2. **Feature Extraction:** Leveraging a frozen self-supervised transformer network to eliminate label bias, generating highly generalized feature matrix embeddings.
-3. **GPU-Accelerated Indexing:** Feeding normalized matrix rows natively into a FAISS spatial index for instantaneous distance tracking.
+STL-10: photos of 10 classes, 96 × 96 pixels.
 
----
+- Gallery to search in: 5,000 training images.
+- Queries: 8,000 test images.
 
-## 📈 Visual Search Inference Examples
+## Method
 
-Below is a dynamic sample of query instances mapped against their top-5 nearest neighbors retrieved from the training database. Visual matches are color-coded (green text denotes verified correct class affinity).
+1. DINOv2-base (`facebook/dinov2-base`) turns each photo into 768 numbers. The model stays frozen. Nothing is trained here.
+2. The numbers are normalized and put in a FAISS index.
+3. FAISS compares the query with every photo in the gallery and returns the 5 nearest. The index is exact (`IndexFlatL2`).
 
-![Vector Similarity Search Results](./1.png)
+Turning all 13,000 photos into numbers took about 3 minutes on a GPU in Google Colab.
 
----
+## Run
 
-## 📉 System Evaluation & Error Diagnostics
+```bash
+git clone https://github.com/artyz1200-hub/Machine_learning_labs.git
+cd Machine_learning_labs/СBIR_image_search_engine
+pip install -r requirements.txt notebook
+jupyter notebook dinov2_faiss_image_retrieval.ipynb
+```
 
-### 1. Retrieval Confusion Matrix Analysis
-To ensure global optimization stability, a comprehensive validation pass was conducted across all 8,000 hidden test samples. The normalized confusion profile illustrates near-flawless diagonal alignment.
+- The first letter of the folder name is a Cyrillic "С". Copy the command, do not type it.
+- `faiss-gpu` has packages for Linux only. On Windows or macOS, install `faiss-cpu`. The notebook searches on the CPU anyway.
+- The dataset is a 2.6 GB download.
 
+The paths were checked, but the commands were not run again for this README.
 
-![Normalized Confusion Matrix](./2.png)
+## Limits
 
-The heatmap indicates that minor confusion boundaries only exist within closely aligned micro-environments—specifically between heavy transportation units (`truck`) and standard structural passenger units (`car`) at a minor $1\%$ to $2\%$ ratio.
+- A result is correct when the class matches. That is easier than real visual similarity.
+- STL-10 photos come from ImageNet. DINOv2 was pretrained on 142 million images, and nobody checked if they overlap.
+- It is one run on 10 classes.
+- The current notebook has no saved outputs. The numbers come from the version in commit `f60d9ae`.
+- The search examples are not shown here, because STL-10 has no clear license for its photos.
 
-### 2. Failure Mode Analysis (Case Study)
-Out of 40,000 evaluated rank slots, the system isolated exactly **235 mismatches**, demonstrating exceptional zero-shot representational transferability. Inspecting these edge-cases uncovers critical insights into how self-supervised models interpret spatial semantics.
-
-![Failure Mode Case Study](./3.png)
-
-* **The Mismatch:** A query featuring a vintage red `TRUCK` returned a classic dark green `CAR` at Rank 2.
-* **Deep Insight:** Rather than failing blindly, DINOv2 correctly identified premium macro-level geometric properties. Both vehicles feature distinct mid-20th-century design choices: prominent chrome front grilles, rounded fender flares, circular standalone headlights, and structured hood trim lines. 
-* **Conclusion:** This proves that the latent space organization in DINOv2 favors rich structural textures, environmental lighting fields, and historical aesthetic design over arbitrary, nominal human classification definitions.
-
----
-
-## 🛠️ Technology Stack
-* **Deep Learning Framework:** PyTorch & Torchvision
-* **Transformers Hub:** Hugging Face `transformers`
-* **Vector Database Engineering:** FAISS-GPU (`faiss-gpu`)
-* **Data Processing & Analytics:** NumPy, Pandas, Scikit-Learn
-* **Visualization Suites:** Seaborn, Matplotlib, tqdm
+[All projects](../README.md)
